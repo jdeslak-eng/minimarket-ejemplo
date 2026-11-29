@@ -1450,8 +1450,8 @@ function renderSalesTable(ventas) {
 
       html += `
         <tr>
-          <td class="sales-nowrap" style="font-weight: 700; color: #f4f4f5;">#${venta.id}</td>
-          <td class="sales-nowrap" style="color: #a1a1aa; font-size: 12px;">${horaStr}</td>
+          <td class="sales-nowrap" style="font-weight: 700; color: inherit;">#${venta.id}</td>
+          <td class="sales-nowrap" style="color: inherit; opacity: 0.75; font-size: 12px;">${horaStr}</td>
           <td>
             <div class="sales-cashier-box" title="${cajeroStr}${clienteStr ? ` · ${clienteStr}` : ''}">
               <span class="sales-cashier-badge">${cajeroStr}</span>
