@@ -50,19 +50,15 @@
       <nav class="pos-nav scrollbar-none">
         <button id="btn-pos" onclick="switchTab('pos')" class="nav-btn active">
           <i class="fa-solid fa-cash-register"></i>
-          <span class="nav-label">VENTA</span>
-        </button>
-        <button id="btn-inventory" onclick="switchTab('inventory')" class="nav-btn">
-          <i class="fa-solid fa-boxes-stacked"></i>
-          <span class="nav-label">INVENTARIO</span>
+          <span class="nav-label">Venta</span>
         </button>
         <button id="btn-sales" onclick="switchTab('sales')" class="nav-btn">
           <i class="fa-solid fa-receipt"></i>
-          <span class="nav-label">HISTORIAL</span>
+          <span class="nav-label">Historial</span>
         </button>
-        <button id="btn-cash" onclick="switchTab('cash')" class="nav-btn">
-          <i class="fa-solid fa-vault"></i>
-          <span class="nav-label">CORTE</span>
+        <button id="btn-admin" onclick="openAdminGate('inventory')" class="nav-btn">
+          <i class="fa-solid fa-user-shield"></i>
+          <span class="nav-label">Más opciones</span>
         </button>
       </nav>
 
@@ -70,8 +66,37 @@
         <i id="theme-icon" class="fa-solid fa-circle-half-stroke"></i>
         <span id="theme-text" class="theme-label">Auto</span>
       </button>
+
+      <div id="system-datetime" class="system-datetime no-print" aria-live="polite">
+        <span id="system-time" class="system-time">--:--</span>
+        <span id="system-date" class="system-date">--/--/----</span>
+      </div>
     </div>
   </header>
+
+  <!-- Sub-navegación del Apartado Administrador -->
+  <div id="admin-subnav" class="view-content-wrapper hidden no-print" style="padding-bottom: 0;">
+    <div class="filters-bar" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button id="btn-inventory" onclick="switchTab('inventory')" class="nav-btn">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span class="nav-label">Inventario</span>
+        </button>
+        <button id="btn-credits" onclick="switchTab('credits')" class="nav-btn">
+          <i class="fa-solid fa-hand-holding-dollar"></i>
+          <span class="nav-label">CRÉDITOS</span>
+        </button>
+        <button id="btn-cash" onclick="switchTab('cash')" class="nav-btn">
+          <i class="fa-solid fa-vault"></i>
+          <span class="nav-label">Corte</span>
+        </button>
+      </div>
+      <button onclick="lockAdminSession()" class="btn-cancel filter-reset-btn" title="Bloquear acceso de administrador">
+        <i class="fa-solid fa-lock"></i>
+        <span>Salir</span>
+      </button>
+    </div>
+  </div>
 
   <!-- Vista 1: Punto de Venta -->
   <main id="view-pos" class="pos-main">
@@ -79,7 +104,7 @@
       <div class="catalog-top-bar">
         <div class="search-box">
           <i class="fa-solid fa-magnifying-glass search-icon"></i>
-          <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="Buscar producto o escanear..." class="search-input">
+          <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="Búsqueda de artículo" class="search-input">
         </div>
         <button onclick="openCustomItemModal()" class="custom-item-btn">
           <i class="fa-solid fa-plus"></i> Monto Libre
@@ -100,28 +125,30 @@
 
       <div id="cart-items" class="cart-items-container"></div>
 
-      <div class="cart-footer">
-        <div class="cart-summary-text">
-          <div class="cart-row">
-            <span>Subtotal</span>
-            <span id="cart-subtotal">Q 0.00</span>
-          </div>
-          <div class="cart-row">
-            <span>Impuestos (%)</span>
-            <span>Q 0.00</span>
-          </div>
-        </div>
-
-        <div class="cart-total-row">
-          <span>Total</span>
-          <span id="cart-total">Q 0.00</span>
-        </div>
-
-        <button onclick="openPaymentModal()" class="btn-charge">
-          <i class="fa-solid fa-cash-register"></i>
-          <span>Cobrar</span>
-        </button>
+      <div class="cart-row">
+        <span>Artículos</span>
+        <span id="cart-items-count">0</span>
       </div>
+      <div class="cart-summary-text">
+        <div class="cart-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">Q 0.00</span>
+        </div>
+        <div class="cart-row">
+          <span>Impuestos (%)</span>
+          <span>Q 0.00</span>
+        </div>
+      </div>
+
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cart-total">Q 0.00</span>
+      </div>
+
+      <button id="btn-pay" onclick="openPaymentModal()" class="btn-charge">
+        <i class="fa-solid fa-cash-register"></i>
+        <span>Finalizar orden</span>
+      </button>
     </section>
   </main>
 
@@ -131,7 +158,7 @@
       <div class="view-header">
         <div>
           <h2 class="view-title">Gestión de Inventario</h2>
-          <p class="view-subtitle">Control de productos en la nube, costos y stock</p>
+          <p class="view-subtitle">Control de productos</p>
         </div>
         <button onclick="openProductModal()" class="btn-primary">
           <i class="fa-solid fa-plus"></i> Nuevo Producto
@@ -167,9 +194,30 @@
           <p class="view-subtitle">Registro de transacciones</p>
         </div>
         <div class="sales-total-card">
-          <span class="sales-total-label">Total Acumulado</span>
+          <span class="sales-total-label">Total Del Día</span>
           <span id="sales-total-day" class="sales-total-value">Q 0.00</span>
         </div>
+      </div>
+
+      <div class="filters-bar no-print">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="sales-search-input" oninput="applySalesFilters()" placeholder="Buscar por #ID, producto, cajero o #transacción..." class="search-input">
+        </div>
+
+        <input type="date" id="sales-date-filter" onchange="applySalesFilters()" class="pos-input filter-control" title="Filtrar por fecha">
+
+        <select id="sales-method-filter" onchange="applySalesFilters()" class="pos-input filter-control" title="Filtrar por método de pago">
+          <option value="all">Todos los métodos</option>
+          <option value="cash">Efectivo</option>
+          <option value="digital">Tarjeta / Transf.</option>
+          <option value="credit">Crédito</option>
+        </select>
+
+        <button onclick="resetSalesFilters()" class="btn-cancel filter-reset-btn" title="Limpiar filtros">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Limpiar</span>
+        </button>
       </div>
 
       <div class="table-card">
@@ -191,7 +239,53 @@
     </div>
   </main>
 
-  <!-- Vista 4: Corte de Caja -->
+  <!-- Vista 4: Créditos por Cobrar -->
+  <main id="view-credits" class="view-container hidden">
+    <div class="view-content-wrapper">
+      <div class="view-header">
+        <div>
+          <h2 class="view-title">Cuentas por Cobrar (Créditos)</h2>
+          <p class="view-subtitle">Control de clientes, abonos y cancelación de saldos</p>
+        </div>
+        <div class="sales-total-card">
+          <span class="sales-total-label">Total Pendiente</span>
+          <span id="credits-total-pending" class="sales-total-value">Q 0.00</span>
+        </div>
+      </div>
+
+      <div class="filters-bar no-print">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="credits-search-input" oninput="applyCreditsFilters()" placeholder="Buscar crédito por ID de cliente, nombre, teléfono o #venta..." class="search-input">
+        </div>
+
+        <button onclick="resetCreditsFilters()" class="btn-cancel filter-reset-btn" title="Limpiar búsqueda">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Limpiar</span>
+        </button>
+      </div>
+
+      <div class="table-card">
+        <table class="pos-table">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Teléfono</th>
+              <th>Venta #</th>
+              <th class="text-right">Total</th>
+              <th class="text-right">Abonado</th>
+              <th class="text-right">Saldo</th>
+              <th>Estado</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="credits-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Vista 5: Corte de Caja -->
   <main id="view-cash" class="view-container hidden">
     <div class="view-content-wrapper view-content-narrow">
       <div class="view-header">
@@ -201,7 +295,7 @@
         </div>
         <div class="view-actions no-print">
           <button onclick="startNewDay()" class="btn-danger">
-            <i class="fa-solid fa-rotate-right"></i> Reiniciar y Guardar Cierre
+            <i class="fa-solid fa-rotate-right"></i> Cierre de registro
           </button>
           <button onclick="window.print()" class="btn-secondary">
             <i class="fa-solid fa-print"></i> Imprimir
@@ -225,6 +319,29 @@
       </div>
     </div>
   </main>
+
+  <!-- Modal Contraseña Administrador -->
+  <div id="modal-admin-auth" class="modal-overlay hidden no-print">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-lock"></i> MÁS OPCIONES</h3>
+        <button onclick="closeAdminAuthModal()" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="admin-auth-form" onsubmit="verifyAdminPassword(event)">
+        <div class="modal-body">
+          <div class="field-group">
+            <label class="field-label">Contraseña</label>
+            <input type="password" id="admin-password-input" required autocomplete="current-password" class="pos-input" placeholder="••••••••">
+          </div>
+          <div id="admin-auth-error" class="login-error hidden"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" onclick="closeAdminAuthModal()" class="btn-cancel">Cancelar</button>
+          <button type="submit" id="admin-auth-submit" class="btn-primary">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Modal Monto Libre -->
   <div id="modal-custom" class="modal-overlay hidden no-print">
@@ -302,17 +419,76 @@
         <button onclick="closePaymentModal()" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="modal-body">
+        <div id="credit-account-banner" class="field-group hidden">
+          <div class="payment-summary">
+            <span>Cliente:</span>
+            <strong id="credit-banner-name">—</strong>
+          </div>
+          <div class="payment-summary">
+            <span>Teléfono:</span>
+            <span id="credit-banner-phone">—</span>
+          </div>
+          <div class="payment-summary">
+            <span>Saldo Pendiente:</span>
+            <strong id="credit-banner-balance" class="payment-total">Q 0.00</strong>
+          </div>
+        </div>
+
         <div class="payment-summary">
           <span>Total a Pagar:</span>
           <span id="modal-total-pay" class="payment-total">Q 0.00</span>
         </div>
+
         <div class="field-group">
-          <label class="field-label">Efectivo Recibido (Q)</label>
-          <input type="number" step="0.01" id="pay-amount-input" placeholder="0.00" class="pos-input">
+          <label class="field-label">Tipo de Cobro</label>
+          <select id="pay-method-select" onchange="togglePaymentMethodFields()" class="pos-input">
+            <option value="cash">Efectivo</option>
+            <option value="digital">Tarjeta / Transf. (Total)</option>
+            <option value="mixed">Mixto (Tarjeta/Transf. + Efectivo)</option>
+            <option value="credit">Crédito</option>
+          </select>
         </div>
-        <div class="payment-change-row">
-          <span>Cambio / Vuelto:</span>
-          <span id="pay-change-text" class="payment-change">Q 0.00</span>
+
+        <div id="normal-customer-box" class="field-group">
+          <label for="normal-customer-name" class="field-label">Cliente (opcional)</label>
+          <input type="text" id="normal-customer-name" placeholder="Dejar en blanco si no aplica" class="pos-input">
+        </div>
+
+        <div id="digital-fields" class="field-group hidden">
+          <div class="field-group">
+            <label class="field-label">Monto Tarjeta / Transferencia (Q)</label>
+            <input type="number" step="0.01" id="digital-amount-input" placeholder="0.00" class="pos-input">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Número de Transacción / Voucher</label>
+            <input type="text" id="digital-tx-ref" placeholder="Ej. 84920145" class="pos-input">
+          </div>
+        </div>
+
+        <div id="credit-fields" class="field-group hidden">
+          <div class="field-group">
+            <label class="field-label">Nombre del Cliente</label>
+            <input type="text" id="credit-customer-name" placeholder="Ej. Juan Pérez" class="pos-input">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Teléfono (opcional)</label>
+            <input type="text" id="credit-customer-phone" placeholder="Ej. 5555-1234" class="pos-input">
+          </div>
+        </div>
+
+        <div id="cash-payment-fields" class="field-group">
+          <div class="payment-summary hidden" id="cash-remaining-row">
+            <span>Restante en Efectivo:</span>
+            <span id="cash-remaining-text" class="payment-total">Q 0.00</span>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Efectivo Recibido (Q)</label>
+            <input type="number" step="0.01" id="pay-amount-input" placeholder="0.00" class="pos-input">
+          </div>
+          <div class="payment-change-row">
+            <span>Cambio / Vuelto:</span>
+            <span id="pay-change-text" class="payment-change">Q 0.00</span>
+          </div>
         </div>
       </div>
       <div class="modal-actions">
