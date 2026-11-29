@@ -150,7 +150,9 @@
   z-index: 30;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.75rem;
+  width: 100%;
   padding: 0.75rem 1rem;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
@@ -160,6 +162,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .pos-logo {
@@ -192,9 +195,11 @@
 .pos-nav-wrapper {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  justify-content: flex-end;
+  gap: 0.6rem;
   width: 100%;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .pos-nav {
@@ -243,6 +248,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   background-color: var(--bg-subtle);
   color: var(--text-main);
@@ -494,19 +500,21 @@
   overflow: hidden;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
+  min-height: 0;
 }
 
 .cart-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.85rem 1rem;
+  padding: 0.8rem 1rem;
   border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
 }
 
 .cart-title {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 800;
 }
 
@@ -517,39 +525,69 @@
   font-size: 0.72rem;
   font-weight: 700;
   color: #ef4444;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .cart-items-container {
-  flex: 1;
+  flex: 1 1 auto;
   overflow-y: auto;
-  padding: 0.75rem 1rem;
-  max-height: 13rem;
+  padding: 0.55rem 0.9rem 0.75rem;
+  max-height: 15rem;
+  min-height: 0;
 }
 
 .cart-empty {
   text-align: center;
-  padding: 2rem 0;
-  font-size: 0.75rem;
+  padding: 2.25rem 0;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
-.cart-item-row {
-  display: flex;
-  justify-content: space-between;
+.cart-table-head,
+.cart-item-grid {
+  display: grid;
+  grid-template-columns: 82px minmax(72px, 1fr) 64px 70px 24px;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0;
-  font-size: 0.75rem;
+  column-gap: 0.5rem;
+}
+
+.cart-table-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--bg-surface);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  padding: 0.35rem 0 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 0.15rem;
+}
+
+.cart-head-qty {
+  text-align: center;
+}
+
+.cart-item-row {
+  padding: 0.55rem 0;
+  font-size: 0.76rem;
   border-bottom: 1px solid var(--border-color);
 }
 
+.cart-item-row:last-child {
+  border-bottom: none;
+}
+
 .cart-item-info {
-  flex: 1;
   min-width: 0;
 }
 
 .cart-item-name {
   margin: 0;
+  font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -557,50 +595,64 @@
 }
 
 .cart-item-unit {
-  margin: 0.15rem 0 0;
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .cart-qty-controls {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  justify-content: center;
+  gap: 0.2rem;
 }
 
 .qty-btn {
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 0.35rem;
+  width: 1.4rem;
+  height: 1.45rem;
+  border-radius: 0.38rem;
   font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 1;
   cursor: pointer;
   background-color: var(--bg-subtle);
   color: var(--text-main);
   border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:hover {
+  background-color: var(--bg-elevated);
 }
 
 .qty-input {
-  width: 2.75rem;
-  padding: 0.2rem;
+  width: 2rem;
+  height: 1.45rem;
+  padding: 0.1rem;
   text-align: center;
   font-size: 0.75rem;
-  font-weight: 700;
-  border-radius: 0.35rem;
+  font-weight: 800;
+  border-radius: 0.38rem;
   background-color: var(--bg-subtle);
   color: var(--text-main);
   border: 1px solid var(--border-color);
+  font-variant-numeric: tabular-nums;
 }
 
 .cart-item-right {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  justify-content: flex-end;
 }
 
 .cart-item-subtotal {
-  min-width: 3.75rem;
-  text-align: right;
+  font-size: 0.78rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .cart-remove-btn {
@@ -609,26 +661,43 @@
   cursor: pointer;
   color: #ef4444;
   padding: 0.2rem;
+  border-radius: 0.35rem;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.cart-remove-btn:hover {
+  opacity: 1;
+  background-color: rgba(239, 68, 68, 0.12);
 }
 
 .cart-footer {
-  padding: 0.85rem 1rem 1rem;
+  flex-shrink: 0;
+  padding: 0.8rem 1rem 0.95rem;
   background-color: var(--bg-subtle);
   border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 .cart-summary-text {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.3rem;
   font-size: 0.75rem;
   color: var(--text-muted);
-  margin-bottom: 0.5rem;
 }
 
 .cart-row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.cart-row strong {
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
 }
 
 .cart-total-row {
@@ -637,7 +706,11 @@
   align-items: center;
   font-size: 1.05rem;
   font-weight: 900;
-  margin-bottom: 0.85rem;
+  padding-top: 0.45rem;
+  margin-top: 0.15rem;
+  margin-bottom: 0.35rem;
+  border-top: 1px dashed var(--border-color);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================
@@ -957,6 +1030,61 @@
 }
 
 /* ==========================================
+   FILTROS DEL HISTORIAL DE VENTAS
+   ========================================== */
+.filters-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  border-radius: 0.85rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+.filter-control {
+  width: 100%;
+}
+
+.filter-reset-btn {
+  width: 100%;
+}
+
+/* ==========================================
+   RELOJ Y FECHA APILADOS (SUPERIOR DERECHA)
+   ========================================== */
+.system-datetime {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  line-height: 1.15;
+  padding: 0.25rem 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.system-time {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.system-date {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .system-datetime {
+    display: none !important;
+  }
+}
+
+/* ==========================================
    ADAPTABILIDAD: TABLETS Y LAPTOPS
    ========================================== */
 @media (min-width: 640px) {
@@ -980,6 +1108,20 @@
 
   .cash-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filters-bar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .filter-control {
+    width: auto;
+    min-width: 11rem;
+  }
+
+  .filter-reset-btn {
+    width: auto;
   }
 }
 
@@ -1007,10 +1149,143 @@
   }
 
   .cart-section {
-    width: 24rem;
+    width: 26rem;
   }
 
   .cart-items-container {
     max-height: none;
   }
+}
+
+/* ==========================================
+   HISTORIAL DE VENTAS (TABLA Y AGRUPACIÓN)
+   ========================================== */
+#view-sales table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+#view-sales thead th {
+  padding: 12px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  white-space: nowrap;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#view-sales thead th:nth-child(6),
+#view-sales thead th:nth-child(7) {
+  text-align: right;
+}
+
+#view-sales tbody td {
+  padding: 12px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+}
+
+.sales-group-row td {
+  padding: 10px 14px !important;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sales-date-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.sales-date-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f4f4f5;
+  white-space: nowrap;
+}
+
+.sales-day-total {
+  font-size: 13px;
+  font-weight: 800;
+  color: #34d399;
+  white-space: nowrap;
+}
+
+.sales-nowrap {
+  white-space: nowrap;
+}
+
+.sales-cashier-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 190px;
+}
+
+.sales-cashier-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #e4e4e7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sales-client-pill {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  white-space: nowrap;
+}
+
+.sales-method-pill {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+  white-space: nowrap;
+}
+
+.sales-items-summary {
+  max-width: 280px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #d4d4d8;
+}
+
+.sales-total-cell {
+  font-weight: 800;
+  font-size: 13px;
+  color: #ffffff;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sales-actions-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
 }
